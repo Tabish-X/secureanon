@@ -1,0 +1,119 @@
+.feed-page {
+  padding: var(--spacing-lg);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.feed-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.feed-header h1 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.posts-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.post-card {
+  display: flex;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.post-card:hover {
+  border-color: var(--color-text-muted);
+}
+
+.post-votes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-md);
+  background-color: rgba(0, 0, 0, 0.2);
+  min-width: 50px;
+  gap: var(--spacing-xs);
+}
+
+.vote-btn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--border-radius);
+  color: var(--color-text-muted);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.vote-btn:hover {
+  background-color: var(--color-border);
+}
+
+.vote-btn.up.active {
+  color: var(--color-success);
+  background-color: rgba(63, 185, 80, 0.1);
+}
+
+.vote-btn.down.active {
+  color: var(--color-danger);
+  background-color: rgba(248, 81, 73, 0.1);
+}
+
+.vote-count {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.post-content {
+  flex: 1;
+  padding: var(--spacing-md);
+  cursor: pointer;
+}
+
+.post-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-xs);
+  line-height: 1.4;
+}
+
+.post-body {
+  color: var(--color-text-muted);
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: var(--spacing-sm);
+  word-break: break-word;
+}
+
+.post-meta {
+  display: flex;
+  gap: var(--spacing-md);
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.load-more {
+  width: 100%;
+  margin-top: var(--spacing-md);
+}
+
+.empty-state {
+  text-align: center;
+  padding: var(--spacing-xl);
+  color: var(--color-text-muted);
+}

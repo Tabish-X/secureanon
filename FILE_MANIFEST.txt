@@ -1,0 +1,246 @@
+SECUREANON FILE MANIFEST
+========================
+
+This document lists all files in the SecureAnon project with their paths and content summaries.
+
+
+CONFIGURATION FILES
+-------------------
+/workspace/package.json
+- NPM package configuration for React + Vite project
+- Defines dependencies: react, react-dom, react-router-dom
+- Dev dependencies: vite, @vitejs/plugin-react
+
+/workspace/vite.config.js
+- Vite build configuration
+- React plugin setup
+- Proxy configuration for API requests
+
+/workspace/.env.example
+- Template for environment variables
+- ACCESS_KEY, ADMIN_USERNAME, ADMIN_PASSWORD
+- SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_KEY
+
+/workspace/SPEC.md
+- Complete project specification document
+- Database schema design
+- API endpoint documentation
+- Security requirements
+
+
+FRONTEND SOURCE FILES
+----------------------
+/workspace/index.html
+- HTML entry point
+- Basic meta tags and structure
+
+/workspace/src/main.jsx
+- React application entry point
+- Renders App component to root
+
+/workspace/src/App.jsx
+- Main application component
+- React Router setup with routes
+- Protected route logic for auth and admin
+
+/workspace/src/index.css
+- Global CSS styles
+- CSS variables for theming
+- Base element styles
+
+/workspace/src/context/AuthContext.jsx
+- React context for authentication state
+- login, logout, adminLogin functions
+- Session verification on mount
+
+
+FRONTEND UTILITIES
+-------------------
+/workspace/src/utils/api.js
+- API client wrapper
+- Methods for all API endpoints
+- Error handling and JSON parsing
+
+/workspace/src/utils/helpers.js
+- Sanitize function for XSS prevention
+- Truncate function for text shortening
+- formatDate function for relative timestamps
+- formatNumber function for vote counts
+
+
+FRONTEND PAGES
+--------------
+/workspace/src/pages/Login.jsx
+- Login page component
+- Access key input form
+- Error handling and loading states
+
+/workspace/src/pages/Login.css
+- Login page styles
+
+/workspace/src/pages/Feed.jsx
+- Main feed displaying posts
+- Pagination support
+- Vote controls
+- Create post modal
+
+/workspace/src/pages/Feed.css
+- Feed page styles
+
+/workspace/src/pages/Post.jsx
+- Single post view
+- Comment thread display
+- Comment creation form
+- Vote controls
+
+/workspace/src/pages/Post.css
+- Post page styles
+
+/workspace/src/pages/Admin.jsx
+- Admin login form
+- Tabbed interface (Posts, Comments, Blocks)
+- Content management tables
+- Session/IP blocking forms
+
+/workspace/src/pages/Admin.css
+- Admin panel styles
+
+
+FRONTEND COMPONENTS
+-------------------
+/workspace/src/components/PostForm/PostForm.jsx
+- Modal for creating new posts
+- Title and body inputs
+- Character count display
+- Validation and error handling
+
+/workspace/src/components/PostForm/PostForm.css
+- Post form modal styles
+
+/workspace/src/components/Comment/Comment.jsx
+- Recursive comment component
+- Vote display (disabled for comments)
+- Reply form
+- Nested children rendering
+
+/workspace/src/components/Comment/Comment.css
+- Comment component styles
+
+
+BACKEND LIBRARIES
+-----------------
+/workspace/api/_lib/database.js
+- Supabase client initialization
+- Database helper functions
+- Input sanitization
+- Session ID generation
+- IP and user agent extraction
+- JSON response helpers
+
+/workspace/api/_lib/auth.js
+- Session cookie signing and verification
+- Access key validation
+- Admin credentials validation
+- Session limit checking
+
+/workspace/api/_lib/middleware.js
+- Block middleware for IP/session blocking
+- Session middleware for authentication
+- Auth middleware for protected routes
+- Admin auth middleware for admin routes
+
+/workspace/api/_lib/rateLimit.js
+- Rate limit checking and enforcement
+- Configurable limits per action
+- Rate limit middleware factory
+
+
+BACKEND API ROUTES
+------------------
+AUTHENTICATION:
+/workspace/api/auth/login.js
+- POST: Authenticate with access key
+- Rate limited, session limit check
+- Creates session, returns cookie
+
+/workspace/api/auth/verify.js
+- GET: Verify current session
+- Returns session and admin status
+
+/workspace/api/auth/logout.js
+- POST: Logout and invalidate session
+- Clears cookies
+
+
+POSTS:
+/workspace/api/posts/index.js
+- GET: List posts with pagination
+- POST: Create new post (rate limited)
+
+/workspace/api/posts/[id].js
+- GET: Get single post
+- DELETE: Delete own post or admin
+
+
+COMMENTS:
+/workspace/api/posts/[postId]/comments.js
+- GET: Get comments for post
+- POST: Create comment or reply
+
+/workspace/api/comments/[id].js
+- DELETE: Delete own comment or admin
+
+
+VOTES:
+/workspace/api/votes/index.js
+- POST: Cast vote on post or comment
+- Rate limited, prevents duplicate votes
+
+
+ADMIN:
+/workspace/api/admin/login.js
+- POST: Admin authentication
+
+/workspace/api/admin/posts.js
+- GET: List all posts (admin only)
+
+/workspace/api/admin/comments.js
+- GET: List all comments (admin only)
+
+/workspace/api/admin/posts/[id].js
+- DELETE: Force delete post (admin only)
+
+/workspace/api/admin/comments/[id].js
+- DELETE: Force delete comment (admin only)
+
+/workspace/api/admin/block.js
+- POST: Block session or IP (admin only)
+
+/workspace/api/admin/unblock.js
+- DELETE: Unblock session or IP (admin only)
+
+/workspace/api/admin/blocks.js
+- GET: List blocked sessions and IPs
+
+
+DATABASE SCHEMA
+---------------
+/workspace/supabase/schema.sql
+- Complete PostgreSQL schema for Supabase
+- Tables: posts, comments, votes, sessions, rate_limits
+- Tables: blocked_ips, blocked_sessions, admin_logs
+- Indexes for performance
+- Triggers for updated_at
+
+
+DOCUMENTATION
+-------------
+/workspace/README.md
+- Project overview
+- Feature list
+- Setup instructions
+- API documentation
+- Security best practices
+
+
+TOTAL FILES: 35
